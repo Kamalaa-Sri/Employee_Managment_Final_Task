@@ -1,0 +1,98 @@
+
+const API_BASE_URL = 'https://localhost:7119/api';
+
+// ADMIN LOGIN
+export const adminLogin = async (name, password) => {
+    const response = await fetch(`${API_BASE_URL}/Login/admin`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name, password })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || 'Admin login failed');
+    }
+
+    return data;
+};
+
+// EMPLOYEE LOGIN
+export const employeeLogin = async (name, password) => {
+    const response = await fetch(`${API_BASE_URL}/Login/employee`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name, password })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || 'Employee login failed');
+    }
+
+    return data;
+};
+
+// ADD EMPLOYEE
+export const addEmployee = async (employee, profileImage) => {
+    const formData = new FormData();
+
+    formData.append('Name', employee.name);
+    formData.append('PhoneNumber', employee.phoneNumber);
+    formData.append('Department', employee.department);
+    formData.append('Designation', employee.designation);
+    formData.append('Gender', employee.gender);
+    formData.append('Password', employee.password);
+
+    if (profileImage) {
+        formData.append('profileImage', profileImage);
+    }
+
+    const response = await fetch(`${API_BASE_URL}/Employee`, {
+        method: 'POST',
+        body: formData
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || 'Unable to add employee');
+    }
+
+    return data;
+};
+
+// GET ALL EMPLOYEES
+export const getEmployees = async () => {
+    const response = await fetch(`${API_BASE_URL}/Employee`);
+
+    if (!response.ok) {
+        throw new Error('Unable to fetch employees');
+    }
+
+    return await response.json();
+};
+
+// GET EMPLOYEE BY ID
+export const getEmployeeById = async (id) => {
+    const response = await fetch(`${API_BASE_URL}/Employee/${id}`);
+
+    if (!response.ok) {
+        throw new Error('Unable to fetch employee details');
+    }
+
+    return await response.json();
+};
+
+// PROFILE IMAGE URL
+export const getImageUrl = (imagePath) => {
+    if (!imagePath) return '';
+
+    return `https://localhost:7119${imagePath}`;
+};
